@@ -296,6 +296,12 @@ impl Dispatch<ZwlrForeignToplevelManagerV1, ()> for ToplevelState {
             _ => {}
         }
     }
+
+    // The `toplevel` event creates a new handle object; wayland-client panics
+    // unless the dispatcher says what user data that child gets.
+    wayland_client::event_created_child!(ToplevelState, ZwlrForeignToplevelManagerV1, [
+        zwlr_foreign_toplevel_manager_v1::EVT_TOPLEVEL_OPCODE => (ZwlrForeignToplevelHandleV1, ()),
+    ]);
 }
 
 impl Dispatch<ZwlrForeignToplevelHandleV1, ()> for ToplevelState {
